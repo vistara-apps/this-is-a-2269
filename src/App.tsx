@@ -1,57 +1,37 @@
 import React, { useState } from 'react';
-import { AppShell } from './components/layout/AppShell';
-import { Dashboard } from './components/pages/Dashboard';
+import { AppShell } from './components/AppShell';
+import { Dashboard } from './components/Dashboard';
+import { PulseSurvey } from './components/PulseSurvey';
+import { WellnessMarketplace } from './components/WellnessMarketplace';
+import { AsyncStandups } from './components/AsyncStandups';
+import { TeamBonding } from './components/TeamBonding';
+import { Analytics } from './components/Analytics';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState('dashboard');
+  const [activeView, setActiveView] = useState('dashboard');
 
-  const renderPage = () => {
-    switch (currentPage) {
+  const renderView = () => {
+    switch (activeView) {
       case 'dashboard':
         return <Dashboard />;
       case 'pulse':
-        return (
-          <div className="text-center py-12">
-            <h1 className="text-2xl font-bold mb-4">Mental Health Pulse</h1>
-            <p className="text-textMuted">Detailed mental health analytics and survey management coming soon...</p>
-          </div>
-        );
-      case 'standups':
-        return (
-          <div className="text-center py-12">
-            <h1 className="text-2xl font-bold mb-4">Async Standups</h1>
-            <p className="text-textMuted">Complete standup management and team summaries coming soon...</p>
-          </div>
-        );
+        return <PulseSurvey />;
       case 'wellness':
-        return (
-          <div className="text-center py-12">
-            <h1 className="text-2xl font-bold mb-4">Wellness Marketplace</h1>
-            <p className="text-textMuted">Full wellness vendor marketplace and booking system coming soon...</p>
-          </div>
-        );
+        return <WellnessMarketplace />;
+      case 'standups':
+        return <AsyncStandups />;
       case 'bonding':
-        return (
-          <div className="text-center py-12">
-            <h1 className="text-2xl font-bold mb-4">Team Bonding</h1>
-            <p className="text-textMuted">Complete team bonding activity management coming soon...</p>
-          </div>
-        );
+        return <TeamBonding />;
       case 'analytics':
-        return (
-          <div className="text-center py-12">
-            <h1 className="text-2xl font-bold mb-4">Analytics Dashboard</h1>
-            <p className="text-textMuted">Advanced analytics and reporting features coming soon...</p>
-          </div>
-        );
+        return <Analytics />;
       default:
         return <Dashboard />;
     }
   };
 
   return (
-    <AppShell currentPage={currentPage} onPageChange={setCurrentPage}>
-      {renderPage()}
+    <AppShell activeView={activeView} onViewChange={setActiveView}>
+      {renderView()}
     </AppShell>
   );
 }
